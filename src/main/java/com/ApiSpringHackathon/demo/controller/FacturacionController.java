@@ -85,7 +85,7 @@ public class FacturacionController {
                 System.out.println(xml);
 
                 // Inicializar el objeto con la información de la cuenta o el token de acceso especifica la URL base para acceder al entorno deseado
-                SWIssueService sdk = new SWIssueService("eduardoavilat2002@gmail.com", "wmxUyUq9#DaN", "https://services.test.sw.com.mx");
+                SWIssueService sdk = new SWIssueService(System.getenv("SW_USER"), System.getenv("SW_PASSWORD"), "https://services.test.sw.com.mx");
                 // Inicializar un objeto de respuesta para almacenar la respuesta
                 SuccessV4Response response = null;
                 //Envia el JSON acompañado de la versión de respuesta que requieras
@@ -118,7 +118,7 @@ public class FacturacionController {
             String xml = this.xml;
             String logoBase64 = convertirImagenABase64("D:\\HackathonGuadalajara\\BackEnd\\ApiSpring\\src\\main\\java\\com\\ApiSpringHackathon\\demo\\utils\\img\\LogoFlecha.png");
             // Creamos una instancia de tipo PDF y realizamos autenticación
-            SWPdfService pdf = new SWPdfService("eduardoavilat2002@gmail.com", "wmxUyUq9#DaN", "https://api.test.sw.com.mx", "https://services.test.sw.com.mx");
+            SWPdfService pdf = new SWPdfService(System.getenv("SW_USER"), System.getenv("SW_PASSWORD"), "https://api.test.sw.com.mx", "https://services.test.sw.com.mx");
             // Creamos un arreglo de objetos donde se mencionan las observaciones y/o datos extras
             HashMap<String, String> extras = new HashMap<>();
             extras.put("Observaciones", "Entregar de 9am a 6pm");
@@ -156,7 +156,7 @@ public class FacturacionController {
 //    public ResponseEntity<String> getXMLByUUID(String UUID){
 //        try {
 //            //Instancia del servicio y autenticación
-//            SWStorageService storage = new SWStorageService("eduardoavilat2002@gmail.com", "wmxUyUq9#DaN","http://services.test.sw.com.mx", "https://api.test.sw.com.mx",null, 0);
+//            SWStorageService storage = new SWStorageService(System.getenv("SW_USER"), System.getenv("SW_PASSWORD"),"http://services.test.sw.com.mx", "https://api.test.sw.com.mx",null, 0);
 //            //Paso de parametro UUID
 //            StorageResponse response = (StorageResponse) storage.getXml(UUID.fromString("25b5e4dd-cba0-4ba1-a992-416af3e52235"));
 //            //Imprimimos los datos de la respuesta de la solicitud
@@ -188,7 +188,7 @@ public ResponseEntity<String> generarPDFUUID(){
         String uuid = this.uuid;
 //        String logoBase64 = convertirImagenABase64("D:\\HackathonGuadalajara\\BackEnd\\ApiSpring\\src\\main\\java\\com\\ApiSpringHackathon\\demo\\utils\\img\\LogoFlecha.png");
         //Creamos una instancia de tipo PDF y realizamos autenticación
-        SWPdfService pdf = new SWPdfService("eduardoavilat2002@gmail.com", "wmxUyUq9#DaN", "https://api.test.sw.com.mx", "http://services.test.sw.com.mx");
+        SWPdfService pdf = new SWPdfService(System.getenv("SW_USER"), System.getenv("SW_PASSWORD"), "https://api.test.sw.com.mx", "http://services.test.sw.com.mx");
         PdfResponse response = null;
         response = (PdfResponse) pdf.RegeneratePdf(uuid);
         //Imprimimos el resultado de la generacion
@@ -209,7 +209,7 @@ public ResponseEntity<String> generarPDFUUID(){
         try {
             String uuid = this.uuid;
             //Creamos una instancia de tipo Resend y realizamos autenticación
-            SWResendService app = new SWResendService("eduardoavilat2002@gmail.com", "wmxUyUq9#DaN", "https://services.test.sw.com.mx", "https://api.test.sw.com.mx", null, 0);
+            SWResendService app = new SWResendService(System.getenv("SW_USER"), System.getenv("SW_PASSWORD"), "https://services.test.sw.com.mx", "https://api.test.sw.com.mx", null, 0);
             ResendResponse response = null;
             response = (ResendResponse) app.ResendEmail(UUID.fromString(uuid),
                     this.email);

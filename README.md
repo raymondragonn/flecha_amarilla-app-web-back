@@ -19,8 +19,9 @@ REST API for an electronic invoicing (CFDI 4.0) system for Flecha Amarilla. It i
 
 Prerequisites: JDK 17 and a MariaDB instance.
 
-1. Create a database called `apispring` and set the connection in `src/main/resources/application.properties` (`spring.datasource.url`, `spring.datasource.username`, `spring.datasource.password`). Tables are created by Hibernate (`ddl-auto=update`).
-2. Run the API (it listens on port 5050):
+1. Create a database called `apispring` (the URL is `spring.datasource.url` in `src/main/resources/application.properties`). Tables are created by Hibernate (`ddl-auto=update`).
+2. Set these environment variables: `DB_USERNAME`, `DB_PASSWORD` (MariaDB) and `SW_USER`, `SW_PASSWORD` (SW sapien test account).
+3. Run the API (it listens on port 5050):
 
 ```bash
 ./mvnw spring-boot:run
